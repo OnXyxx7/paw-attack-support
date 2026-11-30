@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact support for Paw Attack on macOS.">
+  <title>Paw Attack Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    body {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    nav:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: Canvas;
+      border: 1px solid GrayText;
+      border-radius: .5rem;
+      padding: .3rem .8rem;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      background: CanvasText;
+      color: Canvas;
+    }
+
+    h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.15; }
+    a { color: LinkText; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <nav id="language-picker" aria-label="Choose language" hidden>
+    <button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+    <button type="button" lang="zh-Hans" data-language="zh-Hans" aria-pressed="false">简体中文</button>
+  </nav>
+
+  <main>
+    <section id="support-en" lang="en">
+      <h1>Paw Attack Support</h1>
+      <p>For help with Paw Attack for macOS or to share feedback, email us at
+        <a href="mailto:sunlitkid@gmail.com?subject=Paw%20Attack%20Support">sunlitkid@gmail.com</a>.</p>
+      <p>If you’re reporting a bug, please include your macOS version,
+        your Paw Attack version, and the steps to reproduce the issue.</p>
+    </section>
+
+    <section id="support-zh-Hans" lang="zh-Hans" hidden>
+      <h1>Paw Attack 帮助与支持</h1>
+      <p>如果你在使用 macOS 版 Paw Attack 时遇到问题，或想提出建议，请发送邮件至
+        <a href="mailto:sunlitkid@gmail.com?subject=Paw%20Attack%20Support">sunlitkid@gmail.com</a>。</p>
+      <p>报告问题时，请附上 macOS 版本、Paw Attack 版本和复现步骤。</p>
+    </section>
+  </main>
+
+  <script>
+    const picker = document.getElementById('language-picker');
+    const buttons = picker.querySelectorAll('button[data-language]');
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    const browserLanguage = /^zh\b/i.test(navigator.language) ? 'zh-Hans' : 'en';
+
+    function showLanguage(language) {
+      const isChinese = language === 'zh-Hans';
+      document.documentElement.lang = language;
+      document.title = isChinese ? 'Paw Attack 帮助与支持' : 'Paw Attack Support';
+      picker.setAttribute('aria-label', isChinese ? '选择语言' : 'Choose language');
+
+      for (const button of buttons) {
+        const selected = button.dataset.language === language;
+        button.setAttribute('aria-pressed', String(selected));
+        document.getElementById(`support-${button.dataset.language}`).hidden = !selected;
+      }
+    }
+
+    showLanguage(
+      requestedLanguage === 'en' || requestedLanguage === 'zh-Hans'
+        ? requestedLanguage
+        : browserLanguage
+    );
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const language = button.dataset.language;
+        showLanguage(language);
+        const url = new URL(location.href);
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url);
+      });
+    }
+
+    picker.hidden = false;
+  </script>
+</body>
+</html>
