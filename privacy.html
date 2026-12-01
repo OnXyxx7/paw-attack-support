@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paw Attack Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    body {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+    nav a {
+      color: inherit;
+      border: 1px solid GrayText;
+      border-radius: .5rem;
+      padding: .3rem .8rem;
+      text-decoration: none;
+    }
+
+    nav a[aria-current="true"] { background: CanvasText; color: Canvas; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.15; }
+    h2 { margin-top: 2rem; }
+    a { color: LinkText; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Choose language">
+    <a href="?lang=en" lang="en">English</a>
+    <a href="?lang=zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+
+  <main>
+    <section lang="en">
+      <h1>Paw Attack Privacy Policy</h1>
+      <p>This policy applies to Paw Attack for macOS.</p>
+
+      <h2>Privacy Statement</h2>
+      <p>Paw Attack does not require you to create an account. It does not collect, upload, or share
+        your personal information, and it does not use advertising, analytics services, or third-party tracking SDKs.</p>
+
+      <h2>Support email</h2>
+      <p>If you email us, we receive your email address and any information you choose to include.
+        We use this information to respond to your request and investigate the issue you report.</p>
+      <p>For privacy questions, email
+        <a href="mailto:sunlitkid@gmail.com?subject=Paw%20Attack%20Privacy">sunlitkid@gmail.com</a>.</p>
+
+      <p><a href="./index.html?lang=en">Back to Paw Attack Support</a></p>
+    </section>
+
+    <section lang="zh-Hans">
+      <h1>Paw Attack 隐私政策</h1>
+      <p>本政策适用于 macOS 版 Paw Attack。</p>
+
+      <h2>隐私声明</h2>
+      <p>本应用不要求注册账户，不收集、上传或分享您的个人信息，也不使用广告、分析服务或第三方追踪 SDK。</p>
+
+      <h2>支持邮件</h2>
+      <p>如果您通过电子邮件联系我们，我们会收到您的邮箱地址和您主动提供的信息。这些信息用于回复您的请求和排查您报告的问题。</p>
+      <p>如有隐私相关问题，请发送邮件至
+        <a href="mailto:sunlitkid@gmail.com?subject=Paw%20Attack%20Privacy">sunlitkid@gmail.com</a>。</p>
+
+      <p><a href="./index.html?lang=zh-Hans">返回 Paw Attack 支持页</a></p>
+    </section>
+  </main>
+
+  <script>
+    const language = new URLSearchParams(location.search).get('lang');
+    const isChinese = language === 'zh-Hans' ||
+      (language !== 'en' && /^zh(?:-|$)/i.test(navigator.language));
+    const selectedLanguage = isChinese ? 'zh-Hans' : 'en';
+    const picker = document.querySelector('nav');
+
+    document.documentElement.lang = selectedLanguage;
+    picker.setAttribute('aria-label', isChinese ? '选择语言' : 'Choose language');
+    picker.querySelector(`a[lang="${selectedLanguage}"]`).setAttribute('aria-current', 'true');
+
+    for (const section of document.querySelectorAll('main section')) {
+      section.hidden = section.lang !== selectedLanguage;
+      if (!section.hidden) {
+        document.title = section.querySelector('h1').textContent;
+      }
+    }
+  </script>
+</body>
+</html>
